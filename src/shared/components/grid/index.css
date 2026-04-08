@@ -1,0 +1,45 @@
+.app-grid-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.app-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 620px;
+}
+
+.app-grid thead th {
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 16px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-grid tbody td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #eef2f7;
+  color: #1e293b;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.app-grid tbody tr {
+  transition: background 0.18s ease;
+}
+
+.app-grid tbody tr:hover {
+  background: #f8fbff;
+}
+
+.app-grid tbody tr:last-child td {
+  border-bottom: none;
+}

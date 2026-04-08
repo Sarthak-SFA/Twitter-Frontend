@@ -1,0 +1,51 @@
+.auth-page {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 34px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 30px 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-card h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  color: var(--muted);
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.auth-card form {
+  margin-top: 8px;
+}
+
+.auth-card .app-button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.auth-footer-text {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.auth-footer-text a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 700;
+}
