@@ -6,7 +6,7 @@ interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 }
 
 const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(props, ref) {
-  const { label, error, className = "", ...restProps } = props;
+const { label, error, className = "", ...restProps } = props;
 
   return (
     <div className="form-group">

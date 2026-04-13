@@ -4,16 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { createTweet } from "../../queries";
 import TextArea from "../../../../shared/components/forms/textarea";
 import Button from "../../../../shared/components/buttons";
-
-
-interface AddTweetFormValues {
-  content: string;
-}
+import type { AddTweetFormValues } from "../../../../shared/types/Master";
 
 export default function AddTweetForm() {
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
-
   const { control, handleSubmit, } = useForm<AddTweetFormValues>({
     defaultValues: { content: "" }
   });

@@ -10,11 +10,8 @@ import LoginPage from "./features/auth/pages/loginpage";
 import RegisterPage from "./features/auth/pages/registerpage";
 import "./App.css";
 
-
 function ProtectedRoute(props: { children: JSX.Element }) {
   const loggedInUser = getLoggedInUser();
-
-
   if (!loggedInUser) {
     return <Navigate to="/login" replace />;
   }

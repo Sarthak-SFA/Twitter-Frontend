@@ -6,11 +6,9 @@ import { registerUser } from "../../../../shared/services/api";
 import TextBox from "../../../../shared/components/forms/textbox";
 import Button from "../../../../shared/components/buttons";
 
-
 export default function RegisterForm() {
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
-
   const { control, handleSubmit } = useForm<RegisterUserRequest>({
     defaultValues: {
       userName: "",
@@ -61,6 +59,7 @@ export default function RegisterForm() {
         />
 
         {errorMessage && <p className="form-error">{errorMessage}</p>}
+
         <Button 
         type="submit"
         label="Register"

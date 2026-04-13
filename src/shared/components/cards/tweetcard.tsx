@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import type { TweetDto } from "../../types/Master";
 import ReplyForm from "../../../features/tweets/components/forms/ReplyForm";
 
-
 interface TweetCardProps {
   tweet: TweetDto;
   onRefresh: () => Promise<void>;
@@ -29,7 +28,6 @@ export default function TweetCard(props: TweetCardProps) {
       <div className="tweet-content-wrap">
         <p className="tweet-content">{tweet.content}</p>
       </div>
-
 
       <div className="tweet-actions">
         <span className="tweet-action-pill">

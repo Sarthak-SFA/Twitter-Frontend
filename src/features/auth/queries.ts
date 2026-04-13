@@ -1,6 +1,5 @@
 import type { UserLoginDto } from "../../shared/types/Master";
 
-
 const STORAGE_KEY = "twitter_logged_user";
 
 export function saveLoggedInUser(user: UserLoginDto): void {
@@ -13,7 +12,7 @@ export function getLoggedInUser(): UserLoginDto | null {
   if (!rawValue) {
     return null;
   }
-
+  
   try {
     return JSON.parse(rawValue) as UserLoginDto;
   } catch {

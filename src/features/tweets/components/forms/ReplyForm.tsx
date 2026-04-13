@@ -4,15 +4,7 @@ import { getLoggedInUser } from "../../../auth/queries";
 import { createReply } from "../../queries";
 import TextBox from "../../../../shared/components/forms/textbox";
 import Button from "../../../../shared/components/buttons";
-
-interface ReplyFormProps {
-  tweetId: number;
-  onSuccess: () => Promise<void>;
-}
-
-interface ReplyFormValues {
-  content: string;
-}
+import type { ReplyFormProps, ReplyFormValues } from "../../../../shared/types/Master";
 
 export default function ReplyForm(props: ReplyFormProps) {
   const [errorMessage, setErrorMessage] = useState("");

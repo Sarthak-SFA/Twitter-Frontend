@@ -1,4 +1,4 @@
-export type {  TweetDto, CreateReplyRequest, CreateTweetRequest, ReplyDto } from "./tweet";
+export type { TweetDto, CreateReplyRequest, CreateTweetRequest, ReplyDto, AddTweetFormValues } from "./tweet";
 
 export interface RegisterUserRequest {
   userName: string;
@@ -75,3 +75,16 @@ export interface UserHandleDto {
 export interface FollowUserRequest {
   loggedInUserName: string;
 }
+
+export interface AddTweetFormValues {
+  content: string;
+}
+
+export interface ReplyFormProps {
+  tweetId: number;
+  onSuccess: () => Promise<void>;
+}
+export interface ReplyFormValues {
+  content: string;
+}
+

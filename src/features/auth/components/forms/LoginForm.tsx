@@ -10,7 +10,6 @@ import Button from "../../../../shared/components/buttons";
 export default function LoginForm() {
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
-
   const { control, handleSubmit } = useForm<LoginUserRequest>({
     defaultValues: {
       userName: "",
@@ -52,6 +51,7 @@ export default function LoginForm() {
         />
 
         {errorMessage && <p className="form-error">{errorMessage}</p>}
+
        <Button 
           type="submit" 
           label="Login" 

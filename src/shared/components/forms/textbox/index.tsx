@@ -6,7 +6,7 @@ interface TextBoxProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 const TextBox = forwardRef<HTMLInputElement, TextBoxProps>(function TextBox(props, ref) {
-  const { label, error, className = "", ...restProps } = props;
+const { label, error, className = "", ...restProps } = props;
 
   return (
     <div className="form-group">

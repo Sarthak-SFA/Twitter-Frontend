@@ -2,7 +2,6 @@ import { getTweets, addTweet, addReply } from "../../shared/services/api";
 import type { CreateReplyRequest, CreateTweetRequest, ReplyDto, TweetDto } from "../../shared/types/Master";
 import { getloggedInUserName } from "../auth/queries";
 
-
 export async function getAllTweets(): Promise<TweetDto[]> {
   return await getTweets();
 }
