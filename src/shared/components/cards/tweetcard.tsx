@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { TweetDto } from "../../types/Master";
 import ReplyForm from "../../../features/tweets/components/forms/ReplyForm";
+import "./index.css";
 
 interface TweetCardProps {
   tweet: TweetDto;
@@ -46,13 +47,15 @@ export default function TweetCard(props: TweetCardProps) {
 
                 <div className="reply-main">
                   <p className="reply-name">{reply.name}</p>
-                  <span className="reply-username">@{reply.userName}</span>
+                         <Link className="reply-user" to = {`/profile/${reply.userName}`}>
+                          @{reply.userName} 
+                         </Link>
                   <p className="reply-content">{reply.content}</p>
                 </div>
               </div>
             ))}
           </div>
-        )}
+        )} 
 
         <div className="reply-form-box">
           <ReplyForm tweetId={tweet.id} onSuccess={onRefresh} />

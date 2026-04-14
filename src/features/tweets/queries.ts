@@ -1,9 +1,20 @@
 import { getTweets, addTweet, addReply } from "../../shared/services/api";
-import type { CreateReplyRequest, CreateTweetRequest, ReplyDto, TweetDto } from "../../shared/types/Master";
+import type {
+  CreateReplyRequest,
+  CreateTweetRequest,
+  ReplyDto,
+  TweetDto
+} from "../../shared/types/Master";
 import { getloggedInUserName } from "../auth/queries";
+import { useQuery } from "@tanstack/react-query";
 
-export async function getAllTweets(): Promise<TweetDto[]> {
-  return await getTweets();
+export function useTweets() {
+  return useQuery({
+    queryKey: ["tweets"],
+    queryFn: getTweets,
+    refetchInterval: 3000, 
+    refetchOnWindowFocus: true
+  });
 }
 
 export async function createTweet(content: string): Promise<TweetDto> {
@@ -11,9 +22,6 @@ export async function createTweet(content: string): Promise<TweetDto> {
     loggedInUserName: getloggedInUserName(),
     content
   };
-
-  console.log("Tweet Request:", request);
-  console.log("Content:", content);
 
   return await addTweet(request);
 }
@@ -23,9 +31,6 @@ export async function createReply(tweetId: number, content: string): Promise<Rep
     loggedInUserName: getloggedInUserName(),
     content
   };
-
-  console.log("Reply Request:", request);
-  console.log("Tweet ID:", tweetId);
 
   return await addReply(tweetId, request);
 }

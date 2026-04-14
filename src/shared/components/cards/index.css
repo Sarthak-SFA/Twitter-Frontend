@@ -1,0 +1,16 @@
+.reply-user {
+  color: #1d4ed8;
+  text-decoration: none;
+  margin-left: 5px;
+  font-size: small;
+}
+
+.reply-user:hover {
+  text-decoration: underline; 
+}
+
+.reply-content {
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 15px;
+}

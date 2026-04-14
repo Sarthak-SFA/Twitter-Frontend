@@ -22,7 +22,6 @@ export default function ReplyForm(props: ReplyFormProps) {
       setErrorMessage("");
       await createReply(props.tweetId, formData.content);
       reset();
-      await props.onSuccess();
     } catch (error) {
       console.error(error);
       setErrorMessage("Unable to add reply.");

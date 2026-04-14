@@ -1,29 +1,14 @@
-import { useEffect, useState } from "react";
-import { getAllTweets } from "../queries";
 import "./index.css";
-import type { TweetDto } from "../../../shared/types/Master";
 import Loader from "../../../shared/components/loader";
 import TweetCard from "../../../shared/components/cards/tweetcard";
+import { useTweets } from "../queries";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function TweetListPage() {
-  const [tweets, setTweets] = useState<TweetDto[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: tweets, isLoading } = useTweets();
+  const queryClient = useQueryClient();
 
-  async function loadTweets(): Promise<void> {
-    try {
-      setLoading(true);
-      const result = await getAllTweets();
-      setTweets(result);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    loadTweets();
-  }, []);
-
-  if (loading) {
+  if (isLoading) {
     return <Loader />;
   }
 
@@ -36,8 +21,14 @@ export default function TweetListPage() {
         </div>
 
         <div className="tweet-list">
-          {tweets.map((tweet) => (
-            <TweetCard key={tweet.id} tweet={tweet} onRefresh={loadTweets} />
+          {tweets?.map((tweet) => (
+            <TweetCard
+              key={tweet.id}
+              tweet={tweet}
+              onRefresh={async () =>
+                queryClient.invalidateQueries({ queryKey: ["tweets"] })
+              }
+            />
           ))}
         </div>
       </section>

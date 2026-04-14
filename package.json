@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.99.0",
     "axios": "^1.14.0",
     "primeflex": "^4.0.0",
     "primeicons": "^7.0.0",
