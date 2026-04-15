@@ -1,10 +1,5 @@
 import { getTweets, addTweet, addReply } from "../../shared/services/api";
-import type {
-  CreateReplyRequest,
-  CreateTweetRequest,
-  ReplyDto,
-  TweetDto
-} from "../../shared/types/Master";
+import type { CreateReplyRequest, CreateTweetRequest, ReplyDto, TweetDto } from "../../shared/types/Master";
 import { getloggedInUserName } from "../auth/queries";
 import { useQuery } from "@tanstack/react-query";
 

@@ -90,3 +90,13 @@
   flex-direction: column;
   gap: 18px;
 }
+
+.clickable {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.clickable:hover {
+  color: #1d9bf0;
+  text-decoration: underline;
+}

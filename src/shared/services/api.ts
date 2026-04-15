@@ -80,3 +80,32 @@ export async function followUser(targetUserName: string, requestBody: FollowUser
     body: JSON.stringify(requestBody)
   });
 }
+
+export async function getFollowers(userName: string): Promise<UserSearchDto[]> {
+  return request<UserSearchDto[]>(`/follows/followers/${userName}`);
+}
+
+export async function getFollowing(userName: string): Promise<UserSearchDto[]> {
+  return request<UserSearchDto[]>(`/follows/following/${userName}`);
+}
+
+export async function isFollowing(
+  userName: string,
+  loggedInUser: string
+): Promise<boolean> {
+  return await request<boolean>(
+    `/follows/isfollowing/${userName}?loggedInUser=${loggedInUser}`
+  );
+}
+
+export async function unfollowUser(
+  userName: string,
+  loggedInUser: string
+): Promise<void> {
+  return request<void>(
+    `/follows/unfollow/${userName}?loggedInUser=${loggedInUser}`,
+    {
+      method: "DELETE",
+    }
+  );
+}
