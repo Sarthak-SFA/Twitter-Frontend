@@ -2,7 +2,6 @@ import type {
   ApiMessage,
   CreateReplyRequest,
   CreateTweetRequest,
-  FollowUserRequest,
   LoginUserRequest,
   RegisterUserRequest,
   ReplyDto,
@@ -16,6 +15,7 @@ const API_BASE_URL = "http://localhost:5035/api/master";
 
 async function request<TResult>(url: string, options?: RequestInit): Promise<TResult> {
   const response = await fetch(`${API_BASE_URL}${url}`, {
+    credentials: "include", 
     headers: {
       "Content-Type": "application/json"
     },
@@ -74,38 +74,26 @@ export async function getProfile(userName: string): Promise<UserHandleDto> {
   return await request<UserHandleDto>(`/users/${userName}`);
 }
 
-export async function followUser(targetUserName: string, requestBody: FollowUserRequest): Promise<ApiMessage> {
+export async function followUser(targetUserName: string): Promise<ApiMessage> {
   return await request<ApiMessage>(`/follows/${targetUserName}`, {
-    method: "POST",
-    body: JSON.stringify(requestBody)
+    method: "POST"
+  });
+}
+
+export async function isFollowing(userName: string): Promise<boolean> {
+  return await request<boolean>(`/follows/isfollowing/${userName}`);
+}
+
+export async function unfollowUser(userName: string): Promise<void> {
+  return await request<void>(`/follows/unfollow/${userName}`, {
+    method: "DELETE"
   });
 }
 
 export async function getFollowers(userName: string): Promise<UserSearchDto[]> {
-  return request<UserSearchDto[]>(`/follows/followers/${userName}`);
+  return await request<UserSearchDto[]>(`/follows/followers/${userName}`);
 }
 
 export async function getFollowing(userName: string): Promise<UserSearchDto[]> {
-  return request<UserSearchDto[]>(`/follows/following/${userName}`);
-}
-
-export async function isFollowing(
-  userName: string,
-  loggedInUser: string
-): Promise<boolean> {
-  return await request<boolean>(
-    `/follows/isfollowing/${userName}?loggedInUser=${loggedInUser}`
-  );
-}
-
-export async function unfollowUser(
-  userName: string,
-  loggedInUser: string
-): Promise<void> {
-  return request<void>(
-    `/follows/unfollow/${userName}?loggedInUser=${loggedInUser}`,
-    {
-      method: "DELETE",
-    }
-  );
+  return await request<UserSearchDto[]>(`/follows/following/${userName}`);
 }

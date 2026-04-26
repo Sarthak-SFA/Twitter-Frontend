@@ -1,20 +1,32 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+
 import type { UserHandleDto } from "../../../shared/types/Master";
-import { followProfile, unfollowProfile, getUserProfile, checkIsFollowing, useFollowers, useFollowing} from "../queries";
-import { getLoggedInUser } from "../../auth/queries";
+
+import {
+  followProfile,
+  unfollowProfile,
+  getUserProfile,
+  checkIsFollowing,
+  useFollowers,
+  useFollowing
+} from "../queries";
+
 import Loader from "../../../shared/components/loader";
 import ProfileHeader from "../components/profileheader";
 import TweetCard from "../../../shared/components/cards/tweetcard";
+
 import "./index.css";
 
 export default function ProfileViewPage() {
   const { userName } = useParams();
   const navigate = useNavigate();
+
   const [profile, setProfile] = useState<UserHandleDto | null>(null);
   const [loading, setLoading] = useState(true);
   const [isFollowing, setIsFollowing] = useState(false);
   const [message, setMessage] = useState("");
+
   const [showFollowers, setShowFollowers] = useState(false);
   const [showFollowing, setShowFollowing] = useState(false);
 
@@ -37,6 +49,7 @@ export default function ProfileViewPage() {
 
       const followStatus = await checkIsFollowing(userName);
       setIsFollowing(followStatus);
+
     } catch {
       setProfile(null);
     } finally {
@@ -46,10 +59,6 @@ export default function ProfileViewPage() {
 
   async function handleFollow(): Promise<void> {
     if (!profile) return;
-    if (!getLoggedInUser()) {
-      setMessage("Please login first to follow.");
-      return;
-    }
 
     try {
       if (isFollowing) {
@@ -61,8 +70,6 @@ export default function ProfileViewPage() {
       }
 
       setIsFollowing(prev => !prev);
-
-      await loadProfile();
 
     } catch {
       setMessage("Error occurred while updating follow status.");
@@ -84,9 +91,7 @@ export default function ProfileViewPage() {
   if (loading) return <Loader />;
   if (!profile) return <p>User not found</p>;
 
-  const loggedInUser = getLoggedInUser();
-  const isOwnProfile = loggedInUser?.userName === profile.userName;
-
+  const isOwnProfile = false; 
   return (
     <div>
 
@@ -119,18 +124,7 @@ export default function ProfileViewPage() {
             </div>
           ))}
 
-          <button onClick={() => setShowFollowers(false)}
-            style={{ 
-            cursor: "pointer",  
-            backgroundColor: "grey",
-            color: "#fff",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            border: "none",
-            fontWeight: "bold"
-             }}>
-            Close
-          </button>
+          <button onClick={() => setShowFollowers(false)}>Close</button>
         </div>
       )}
 
@@ -153,18 +147,7 @@ export default function ProfileViewPage() {
             </div>
           ))}
 
-          <button onClick={() => setShowFollowing(false)}
-            style={{ 
-            cursor: "pointer",  
-            backgroundColor: "grey",
-            color: "#fff",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            border: "none",
-            fontWeight: "bold"
-             }}>
-            Close
-          </button>
+          <button onClick={() => setShowFollowing(false)}>Close</button>
         </div>
       )}
 
