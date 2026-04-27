@@ -1,7 +1,8 @@
 import Button from "../../../../shared/components/buttons";
+import type { UserHandleDto } from "../../../../shared/types/Master";
 
 interface Props {
-  profile: any;
+  profile: UserHandleDto;
   onFollow: () => void;
   message: string;
   isFollowing: boolean;
@@ -15,48 +16,42 @@ export default function ProfileHeader({ profile, onFollow, message, isFollowing,
 
       <h2>@{profile.userName}</h2>
       <p>{profile.name}</p>
-      <p>
-        <Button onClick={onFollowersClick} style={{ 
-            cursor: "pointer",  
-            backgroundColor: "darkblue",
-            color: "#fff",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            border: "none",
-            fontWeight: "bold"
-             }}>
+
+      <div style={{ display: "flex", gap: "10px", marginTop: "10px" }}>
+        
+        <Button onClick={onFollowersClick}>
           Followers: {profile.followersCount}
         </Button>
 
-          {" "}
-
-        <Button  onClick={onFollowingClick} style={{ 
-            cursor: "pointer" ,
-            backgroundColor: "darkblue",
-            color: "#fff",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            border: "none",
-            fontWeight: "bold"
-            }}>
+        <Button onClick={onFollowingClick}>
           Following: {profile.followingCount}
         </Button>
-      </p>
 
+      </div>
       {!isOwnProfile && (
-        <button onClick={onFollow} style={{ 
-            cursor: "pointer" , 
-            backgroundColor: "black",
+        <button
+          onClick={onFollow}
+          style={{
+            marginTop: "12px",
+            cursor: "pointer",
+            backgroundColor: isFollowing ? "#444" : "#000",
             color: "#fff",
             padding: "10px 20px",
             borderRadius: "8px",
             border: "none",
             fontWeight: "bold"
-            }}>
+          }}
+        >
           {isFollowing ? "Unfollow" : "Follow"}
         </button>
       )}
-      <p>{message}</p>
+
+      {message && (
+        <p style={{ marginTop: "10px", color: "green" }}>
+          {message}
+        </p>
+      )}
+
     </div>
   );
 }
