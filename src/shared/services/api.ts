@@ -25,7 +25,7 @@ async function request<TResult>(url: string, options?: RequestInit): Promise<TRe
   if (!response.ok) {
     throw new Error(`Request failed with status ${response.status}`);
   }
-
+  
   const contentType = response.headers.get("content-type");
   if (!contentType || !contentType.includes("application/json")) {
     return {} as TResult;

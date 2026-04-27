@@ -25,7 +25,7 @@ export default function ProfileViewPage() {
   const { data: following = [] } = useFollowing(profile?.userName ?? "", {
     enabled: !!profile?.userName,
   });
-
+  
   async function loadProfile(): Promise<void> {
     if (!userName) return;
 

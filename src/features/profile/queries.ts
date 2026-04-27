@@ -46,7 +46,6 @@ export function useFollowers(userName: string, options?: any) {
     },
 
     enabled: !!userName,
-
     refetchInterval: 3000,
     refetchIntervalInBackground: true,
     refetchOnWindowFocus: true,      

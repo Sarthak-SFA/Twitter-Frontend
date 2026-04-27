@@ -14,7 +14,7 @@ export default function SearchForm() {
 
   async function handleSearch(): Promise<void> {
     try {
-      setErrorMessage("No User Found");
+      setErrorMessage("");
       const result = await searchAllUsers(keyword);
       setUsers(result);
     } catch {

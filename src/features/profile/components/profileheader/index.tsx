@@ -9,7 +9,6 @@ interface Props {
   onFollowersClick: () => void;
   onFollowingClick: () => void;
 }
-
 export default function ProfileHeader({ profile, onFollow, message, isFollowing, isOwnProfile, onFollowersClick, onFollowingClick }: Props) {
   return (
     <div className="profile-header">
