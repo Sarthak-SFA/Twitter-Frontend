@@ -22,6 +22,7 @@ export default function Grid<T>(props: GridProps<T>) {
           ))}
         </tr>
       </thead>
+      
       <tbody>
         {props.data.map((item, rowIndex) => (
           <tr key={rowIndex}>

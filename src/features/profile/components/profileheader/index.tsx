@@ -10,6 +10,7 @@ interface Props {
   onFollowersClick: () => void;
   onFollowingClick: () => void;
 }
+
 export default function ProfileHeader({ profile, onFollow, message, isFollowing, isOwnProfile, onFollowersClick, onFollowingClick }: Props) {
   return (
     <div className="profile-header">
@@ -19,19 +20,22 @@ export default function ProfileHeader({ profile, onFollow, message, isFollowing,
 
       <div style={{ display: "flex", gap: "10px", marginTop: "10px" }}>
         
-        <Button onClick={onFollowersClick}>
+        <Button onClick={onFollowersClick}
+                style={{
+                marginTop: "12px",
+                cursor: "pointer",
+                backgroundColor: isFollowing ? "#444" : "#000",
+                color: "#fff",
+                padding: "10px 20px",
+                borderRadius: "8px",
+                border: "none",
+                fontWeight: "bold"
+            }}>                   
           Followers: {profile.followersCount}
         </Button>
 
-        <Button onClick={onFollowingClick}>
-          Following: {profile.followingCount}
-        </Button>
-
-      </div>
-      {!isOwnProfile && (
-        <button
-          onClick={onFollow}
-          style={{
+        <Button onClick={onFollowingClick}
+            style={{
             marginTop: "12px",
             cursor: "pointer",
             backgroundColor: isFollowing ? "#444" : "#000",
@@ -40,8 +44,24 @@ export default function ProfileHeader({ profile, onFollow, message, isFollowing,
             borderRadius: "8px",
             border: "none",
             fontWeight: "bold"
-          }}
-        >
+          }}>
+          Following: {profile.followingCount}
+        </Button>
+      </div>
+
+      {!isOwnProfile && (
+        <button
+          onClick={onFollow}
+              style={{
+              marginTop: "12px",
+              cursor: "pointer",
+              backgroundColor: isFollowing ? "#444" : "#000",
+              color: "#fff",
+              padding: "10px 20px",
+              borderRadius: "8px",
+              border: "none",
+              fontWeight: "bold"
+          }}>        
           {isFollowing ? "Unfollow" : "Follow"}
         </button>
       )}
@@ -51,7 +71,7 @@ export default function ProfileHeader({ profile, onFollow, message, isFollowing,
           {message}
         </p>
       )}
-
+      
     </div>
   );
 }

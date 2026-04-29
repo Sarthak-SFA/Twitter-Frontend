@@ -52,8 +52,11 @@ export default function SearchForm() {
             cursor: "pointer"
           }}  onClick={handleSearch} />
       </div>
+
       {errorMessage && <p className="form-error">{errorMessage}</p>}
+
       <Grid data={users} columns={columns} />
+      
     </div>
   );
 }

@@ -53,17 +53,17 @@ export default function LoginForm() {
         {errorMessage && <p className="form-error">{errorMessage}</p>}
 
        <Button 
-          type="submit" 
-          label="Login" 
-          style={{
-            backgroundColor: "#272888",
-            color: "#fff",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            border: "none",
-            fontWeight: "bold",
-            cursor: "pointer"
-          }} 
+            type="submit" 
+            label="Login" 
+            style={{
+              backgroundColor: "#272888",
+              color: "#fff",
+              padding: "10px 20px",
+              borderRadius: "8px",
+              border: "none",
+              fontWeight: "bold",
+              cursor: "pointer"
+            }} 
         />
       </form>
     </div>

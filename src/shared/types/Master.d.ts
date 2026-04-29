@@ -84,6 +84,7 @@ export interface ReplyFormProps {
   tweetId: number;
   onSuccess: () => Promise<void>;
 }
+
 export interface ReplyFormValues {
   content: string;
 }

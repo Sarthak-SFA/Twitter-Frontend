@@ -1,43 +1,28 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-
 import type { UserHandleDto } from "../../../shared/types/Master";
-
-import {
-  followProfile,
-  unfollowProfile,
-  getUserProfile,
-  checkIsFollowing,
-  useFollowers,
-  useFollowing
-} from "../queries";
-
+import {followProfile, unfollowProfile, getUserProfile, checkIsFollowing, useFollowers, useFollowing} from "../queries";
+import { getloggedInUserName } from "../../auth/queries";
 import Loader from "../../../shared/components/loader";
 import ProfileHeader from "../components/profileheader";
 import TweetCard from "../../../shared/components/cards/tweetcard";
-
 import "./index.css";
 
 export default function ProfileViewPage() {
   const { userName } = useParams();
   const navigate = useNavigate();
-
   const [profile, setProfile] = useState<UserHandleDto | null>(null);
   const [loading, setLoading] = useState(true);
+
   const [isFollowing, setIsFollowing] = useState(false);
   const [message, setMessage] = useState("");
 
   const [showFollowers, setShowFollowers] = useState(false);
   const [showFollowing, setShowFollowing] = useState(false);
 
-  const { data: followers = [] } = useFollowers(profile?.userName ?? "", {
-    enabled: !!profile?.userName,
-  });
+  const { data: followers = [] } = useFollowers(profile?.userName ?? "");
+  const { data: following = [] } = useFollowing(profile?.userName ?? "");
 
-  const { data: following = [] } = useFollowing(profile?.userName ?? "", {
-    enabled: !!profile?.userName,
-  });
-  
   async function loadProfile(): Promise<void> {
     if (!userName) return;
 
@@ -49,7 +34,6 @@ export default function ProfileViewPage() {
 
       const followStatus = await checkIsFollowing(userName);
       setIsFollowing(followStatus);
-
     } catch {
       setProfile(null);
     } finally {
@@ -70,7 +54,6 @@ export default function ProfileViewPage() {
       }
 
       setIsFollowing(prev => !prev);
-
     } catch {
       setMessage("Error occurred while updating follow status.");
     }
@@ -91,7 +74,11 @@ export default function ProfileViewPage() {
   if (loading) return <Loader />;
   if (!profile) return <p>User not found</p>;
 
-  const isOwnProfile = false; 
+  const currentUserName = getloggedInUserName();
+
+  const isOwnProfile =
+    currentUserName?.toLowerCase() === profile.userName.toLowerCase();
+
   return (
     <div>
 
@@ -124,7 +111,17 @@ export default function ProfileViewPage() {
             </div>
           ))}
 
-          <button onClick={() => setShowFollowers(false)}>Close</button>
+          <button onClick={() => setShowFollowers(false)}
+                     style={{
+                      marginTop: "12px",
+                      cursor: "pointer",
+                      backgroundColor: isFollowing ? "#444" : "#000",
+                      color: "#fff",
+                      padding: "10px 20px",
+                      borderRadius: "8px",
+                      border: "none",
+                      fontWeight: "bold"
+                  }}>Close</button>
         </div>
       )}
 
@@ -147,7 +144,17 @@ export default function ProfileViewPage() {
             </div>
           ))}
 
-          <button onClick={() => setShowFollowing(false)}>Close</button>
+          <button onClick={() => setShowFollowing(false)}
+                   style={{
+                      marginTop: "12px",
+                      cursor: "pointer",
+                      backgroundColor: isFollowing ? "#444" : "#000",
+                      color: "#fff",
+                      padding: "10px 20px",
+                      borderRadius: "8px",
+                      border: "none",
+                      fontWeight: "bold"
+                          }}>Close</button>
         </div>
       )}
 
@@ -156,6 +163,7 @@ export default function ProfileViewPage() {
           <TweetCard key={tweet.id} tweet={tweet} onRefresh={loadProfile} />
         ))}
       </div>
+
     </div>
   );
 }

@@ -15,7 +15,6 @@ function ProtectedRoute(props: { children: JSX.Element }) {
   if (!loggedInUser) {
     return <Navigate to="/login" replace />;
   }
-
   return props.children;
 }
 
